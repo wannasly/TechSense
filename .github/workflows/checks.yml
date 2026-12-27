@@ -1,0 +1,16 @@
+name: Skill checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  scope:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python skills/techsense/evals/test_scope.py -v

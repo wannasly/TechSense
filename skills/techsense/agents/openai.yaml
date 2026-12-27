@@ -1,0 +1,4 @@
+interface:
+  display_name: "TechSense"
+  short_description: "Diagnose bugs, choose designs and verify code changes"
+  default_prompt: "Use $techsense to investigate this engineering task and verify the outcome."
