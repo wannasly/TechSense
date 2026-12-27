@@ -7,7 +7,7 @@ description: >-
   For visual direction alone prefer a design skill.
 ---
 
-# TechSense 1.1.1
+# TechSense 1.2.0
 
 Start from what would be observably different for the user. Preserve their chosen scope, stack and constraints. For advice, make a recommendation. For implementation, carry it through verification. If asked what comes first, pick one priority and name the evidence that would change it.
 
@@ -47,7 +47,7 @@ Use Python 3.10+ and Git where available. Substitute the absolute skill path for
 
 ## Test a plausible wrong solution
 
-For regression tests or consequential behavior changes, use [test design](references/test-design.md). Pick a realistic wrong implementation that could pass the happy path. Choose inputs that separate it from the correct one. For each independent risk, check the observable effect as well as the returned value. Verify one meaningful failure when feasible. Avoid assertions on incidental internals. For concurrency, distinguish overlapping lifetimes from simultaneous effects. Exercise contention at the shared boundary repeatedly on the actual runtime and check every caller as well as final state.
+For a reported bug, pair the smallest failing case with a nearby case that must still work. See [reproduction](references/reproduction.md) for examples and limits on before-and-after claims. For regression tests or consequential behavior changes, use [test design](references/test-design.md). Pick a realistic wrong implementation that could pass the happy path. Choose inputs that separate it from the correct one. For each independent risk, check the observable effect as well as the returned value. Verify one meaningful failure when feasible. Avoid assertions on incidental internals. For concurrency, distinguish overlapping lifetimes from simultaneous effects. Exercise contention at the shared boundary repeatedly on the actual runtime and check every caller as well as final state.
 
 Check whether the chosen APIs raise the runtime floor. Prefer a compatible equivalent when equally clear. Flag untested compatibility and distinguish a local pass from a deployment decision.
 
@@ -56,5 +56,3 @@ Check whether the chosen APIs raise the runtime floor. Prefer a compatible equiv
 Inspect the final diff, including new files. Check each promised behavior on the current revision. A check predating a relevant edit is stale. For UI work inspect the rendered interaction, including failure or narrow states affected by the change. For deployment distinguish local success from live behavior. If a check is unavailable, state exactly what remains unverified.
 
 Lead with the result in the user's language. Include the strongest evidence and any consequential limitation. Omit internal roles and routine narration unless requested.
-
-

@@ -1,0 +1,21 @@
+{
+  "name": "techsense",
+  "interface": {
+    "displayName": "TechSense"
+  },
+  "plugins": [
+    {
+      "name": "techsense",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/wannasly/TechSense.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

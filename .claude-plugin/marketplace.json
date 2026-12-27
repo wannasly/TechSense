@@ -1,0 +1,14 @@
+{
+  "name": "techsense",
+  "owner": {
+    "name": "wannasly"
+  },
+  "plugins": [
+    {
+      "name": "techsense",
+      "description": "Trace a bug, choose a fix and design a regression test that catches a plausible mistake.",
+      "source": "./"
+    }
+  ],
+  "description": "Engineering and regression testing skills by wannasly."
+}

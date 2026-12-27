@@ -1,0 +1,32 @@
+{
+  "name": "techsense",
+  "version": "1.2.0",
+  "description": "Trace a bug, choose a fix and design a regression test that catches a plausible mistake.",
+  "author": {
+    "name": "wannasly",
+    "url": "https://github.com/wannasly"
+  },
+  "homepage": "https://github.com/wannasly/TechSense",
+  "repository": "https://github.com/wannasly/TechSense",
+  "license": "MIT",
+  "keywords": [
+    "debugging",
+    "regression-testing",
+    "coding-agents",
+    "git"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "TechSense",
+    "shortDescription": "Debugging and test design for coding agents.",
+    "longDescription": "Trace a bug, choose a fix and design a regression test that catches a plausible mistake.",
+    "developerName": "wannasly",
+    "category": "Developer Tools",
+    "capabilities": [],
+    "websiteURL": "https://github.com/wannasly/TechSense",
+    "defaultPrompt": [
+      "Trace this regression and verify the fix.",
+      "Find an input that would expose a plausible wrong fix."
+    ]
+  }
+}

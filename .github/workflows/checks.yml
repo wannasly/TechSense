@@ -3,7 +3,7 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  scope:
+  test-and-package:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
@@ -14,3 +14,11 @@ jobs:
         with:
           python-version: '3.11'
       - run: python skills/techsense/evals/test_scope.py -v
+      - run: python -m unittest discover -s tests -v
+      - run: python tools/build.py
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: techsense-packages
+          path: dist/*
+          if-no-files-found: error

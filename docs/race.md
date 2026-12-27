@@ -18,6 +18,6 @@ The example runs 50 pairs in temporary directories. It counts successful pairs, 
 
 In one local series, the solution produced with TechSense 1.1 completed both calls in 23 of 50 pairs. A fresh solution produced with 1.1.1 completed both in 50 of 50. Both left 50 intact files. The latter solution used bounded retries for Windows errors 5 and 32. A persistent lock can still fail.
 
-These are two generated solutions on one machine. The numbers describe that run, not a general model ranking or a guarantee. The example below isolates the retry policy for exploration. It is a smaller reproduction of the scenario.
+These are two generated solutions on one machine. The numbers describe that run, not a general model ranking or a guarantee. The [example](race.py) isolates the retry policy for exploration. It is a smaller reproduction of the scenario.
 
 The reusable lesson is in [test design](../skills/techsense/references/test-design.md). Put contention near the shared operation, then verify every participant and the final state.
