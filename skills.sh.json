@@ -1,0 +1,13 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Debugging & Testing",
+      "description": "Engineering judgment for coding agents: reproduce real bugs with a nearby control, test plausible wrong fixes, check contention at shared boundaries, and protect existing Git edits with optional stdlib Python helpers.",
+      "skills": [
+        "techsense"
+      ]
+    }
+  ]
+}
