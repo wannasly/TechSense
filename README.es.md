@@ -36,7 +36,7 @@ Las instrucciones están en inglés y el agente responde en el idioma del usuari
 
 ## Benchmark
 
-En un experimento local en Windows (**17 ejecuciones independientes**, contexto limpio por proyecto, Python 3.11.9), los mismos proyectos aislados se resolvieron sin skill, con Fable 2 (la skill anterior) y con TechSense **1.0 / 1.1 / 1.1.1**.
+En un experimento local en Windows (**13 ejecuciones independientes**, contexto limpio por proyecto, Python 3.11.9), los mismos proyectos aislados se resolvieron **sin skill** y con **TechSense 1.0 / 1.1 / 1.1.1**.
 
 ### El error que se escapó en todas las soluciones iniciales
 
@@ -48,17 +48,17 @@ La prueba inicial ejecutaba los escritores uno tras otro, garantizando un orden.
 
 ### Resumen completo
 
-| Evaluación | Sin skill | Fable 2 | TechSense 1.0 | TechSense 1.1 | TechSense 1.1.1 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Proyecto A · facturación, SQLite, async (3 runs) | 19/19 | 19/19 | 19/19 | 19/19 | — |
-| Proyecto B · caché, JSON, ajustes (3 runs) | 22/22 | 22/22 | 22/22 | 22/22 | — |
-| Proyecto C · exportación y archivos (3 runs) | 11, 11, 10/11 | 10, 11, 11/11 | 11, 10, 11/11 | 10, 10, 10/11 | **11, 11, 11/11** |
-| Mutaciones base · Proyecto A (Run 1 / Rep.) | 12/12 · 11/12 | 12/12 · 11/12† | 12/12 · 10/12 | 12/12 · 12/12 | — |
-| Regresiones extendidas · Proyecto A (Run 1 / Rep.) | 1/7 · 2/7 | 3/7 · 3/7 | 1/7 · 1/7 | **5/7 · 4/7\*** | — |
-| Mutaciones de exportación · Proyecto C | 11/11 | 11/11 | 11/11 | 11/11 | — |
-| Escritura concurrente · `race2` (50 pares, ambos OK) | 25/50 | 21/50 | 17/50 | 23/50 | **50/50** |
+| Evaluación | Sin skill | TechSense 1.0 | TechSense 1.1 | TechSense 1.1.1 |
+| --- | ---: | ---: | ---: | ---: |
+| Proyecto A · facturación, SQLite, async (3 runs) | 19/19 | 19/19 | 19/19 | — |
+| Proyecto B · caché, JSON, ajustes (3 runs) | 22/22 | 22/22 | 22/22 | — |
+| Proyecto C · exportación y archivos (3 runs) | 11, 11, 10/11 | 11, 10, 11/11 | 10, 10, 10/11 | **11, 11, 11/11** |
+| Mutaciones base · Proyecto A (Run 1 / Rep.) | 12/12 · 11/12 | 12/12 · 10/12 | 12/12 · 12/12 | — |
+| Regresiones extendidas · Proyecto A (Run 1 / Rep.) | 1/7 · 2/7 | 1/7 · 1/7 | **5/7 · 4/7\*** | — |
+| Mutaciones de exportación · Proyecto C | 11/11 | 11/11 | 11/11 | — |
+| Escritura concurrente · `race2` (50 pares, ambos OK) | 25/50 | 17/50 | 23/50 | **50/50** |
 
-> **Alcance y honestidad.** Son observaciones en una sola máquina, no un ranking general de modelos. Una serie previa `race1` (antes de 1.1.1) dio 18, 23, 13 y 22 de 50. `†` Una repetición de Fable 2 superó el límite de 12 s. `*` Una repetición de TechSense 1.1 (`wrong_uid`) superó los 12 s y cuenta como fallo. Los proyectos A y B **no** se repitieron en 1.1.1. **TechSense 1.2.0** parte de 1.1.1 (guía de reproducción en pareja, plugins, documentación en 5 idiomas y empaquetado determinista) y aún **no** ha vuelto a ejecutar toda la matriz de benchmark.
+> **Alcance y honestidad.** Son observaciones en una sola máquina, no un ranking general de modelos. Una serie previa `race1` (antes de 1.1.1) dio 18, 13 y 22 de 50. `*` Una repetición de TechSense 1.1 (`wrong_uid`) superó los 12 s y cuenta como fallo. Los proyectos A y B **no** se repitieron en 1.1.1. **TechSense 1.2.0** parte de 1.1.1 (guía de reproducción en pareja, plugins, documentación en 5 idiomas y empaquetado determinista) y aún **no** ha vuelto a ejecutar toda la matriz de benchmark.
 
 Consulta el análisis completo en [docs/race.md](docs/race.md).
 

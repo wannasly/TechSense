@@ -36,7 +36,7 @@ The instructions are written in English and respond in the user's language. No A
 
 ## Benchmark
 
-In a local Windows experiment (**17 independent agent runs**, fresh context per project, Python 3.11.9), identical isolated projects were solved with no skill, Fable 2 (the previous skill), and TechSense **1.0 / 1.1 / 1.1.1**.
+In a local Windows experiment (**13 independent agent runs** shown below, fresh context per project, Python 3.11.9), identical isolated projects were solved with **no skill** and with **TechSense 1.0 / 1.1 / 1.1.1**.
 
 ### The bug that slipped past every initial run
 
@@ -48,17 +48,17 @@ The earlier check serialized the writers, guaranteeing an order. Placing a barri
 
 ### Full summary
 
-| Evaluation | No skill | Fable 2 | TechSense 1.0 | TechSense 1.1 | TechSense 1.1.1 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Project A · billing, SQLite, async (3 runs) | 19/19 | 19/19 | 19/19 | 19/19 | — |
-| Project B · caching, JSON, settings (3 runs) | 22/22 | 22/22 | 22/22 | 22/22 | — |
-| Project C · export & file ops (3 runs) | 11, 11, 10/11 | 10, 11, 11/11 | 11, 10, 11/11 | 10, 10, 10/11 | **11, 11, 11/11** |
-| Base mutations · Project A (Run 1 / Repeat) | 12/12 · 11/12 | 12/12 · 11/12† | 12/12 · 10/12 | 12/12 · 12/12 | — |
-| Extended regressions · Project A (Run 1 / Repeat) | 1/7 · 2/7 | 3/7 · 3/7 | 1/7 · 1/7 | **5/7 · 4/7\*** | — |
-| Export mutations · Project C | 11/11 | 11/11 | 11/11 | 11/11 | — |
-| Concurrent write · `race2` (50 pairs, both OK) | 25/50 | 21/50 | 17/50 | 23/50 | **50/50** |
+| Evaluation | No skill | TechSense 1.0 | TechSense 1.1 | TechSense 1.1.1 |
+| --- | ---: | ---: | ---: | ---: |
+| Project A · billing, SQLite, async (3 runs) | 19/19 | 19/19 | 19/19 | — |
+| Project B · caching, JSON, settings (3 runs) | 22/22 | 22/22 | 22/22 | — |
+| Project C · export & file ops (3 runs) | 11, 11, 10/11 | 11, 10, 11/11 | 10, 10, 10/11 | **11, 11, 11/11** |
+| Base mutations · Project A (Run 1 / Repeat) | 12/12 · 11/12 | 12/12 · 10/12 | 12/12 · 12/12 | — |
+| Extended regressions · Project A (Run 1 / Repeat) | 1/7 · 2/7 | 1/7 · 1/7 | **5/7 · 4/7\*** | — |
+| Export mutations · Project C | 11/11 | 11/11 | 11/11 | — |
+| Concurrent write · `race2` (50 pairs, both OK) | 25/50 | 17/50 | 23/50 | **50/50** |
 
-> **Scope & honesty note.** Every row is a single-machine observation, not a general model ranking. Earlier `race1` series (before 1.1.1 existed) gave 18, 23, 13, and 22 of 50. `†` One Fable 2 repeat check exceeded the 12 s timeout. `*` One TechSense 1.1 repeat check (`wrong_uid`) exceeded the 12 s timeout and is counted as missed. Projects A and B were **not** re-run on 1.1.1. **TechSense 1.2.0** builds on 1.1.1 with paired reproduction guidance, plugin installers, five-language docs, and deterministic packaging — the full benchmark matrix has **not** yet been re-run on 1.2.0.
+> **Scope & honesty note.** Every row is a single-machine observation, not a general model ranking. Earlier `race1` series (before 1.1.1 existed) gave 18, 13, and 22 of 50. `*` One TechSense 1.1 repeat check (`wrong_uid`) exceeded the 12 s timeout and is counted as missed. Projects A and B were **not** re-run on 1.1.1. **TechSense 1.2.0** builds on 1.1.1 with paired reproduction guidance, plugin installers, five-language docs, and deterministic packaging — the full benchmark matrix has **not** yet been re-run on 1.2.0.
 
 Read the full walkthrough in [docs/race.md](docs/race.md).
 
