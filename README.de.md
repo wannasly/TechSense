@@ -44,7 +44,7 @@ In Projekt C schrieben zwei Worker eine TSV-Datei an denselben Pfad. Jede erste 
 
 Der erste Test hielt beide Schreiber nacheinander an und erzwang eine Reihenfolge. Eine Barriere kurz vor `os.replace` und die Prüfung **beider** Rückgaben machten den Fehler sofort sichtbar. Mit den erweiterten Nebenläufigkeitsregeln in **1.1.1** ergänzte eine neue Lösung begrenzte Wiederholungen für Windows-Fehler 5 und 32 und erreichte **50/50** in dieser Serie.
 
-<img src="assets/benchmark.png" width="100%" alt="Lokaler Windows-Benchmark: 50 parallele Schreibversuche und Erkennung von 7 injizierten Fehlern">
+<img src="assets/benchmark-results.png" width="100%" alt="Lokaler Windows-Benchmark: 50 parallele Schreibversuche und Erkennung von 7 injizierten Fehlern">
 
 ### Gesamtübersicht
 

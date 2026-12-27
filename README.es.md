@@ -44,7 +44,7 @@ En el proyecto C, dos workers exportaban un archivo TSV a la misma ruta. Todas l
 
 La prueba inicial ejecutaba los escritores uno tras otro, garantizando un orden. Añadir una barrera cerca de `os.replace` y verificar **ambos** resultados destapó el fallo de inmediato. Tras reforzar las reglas de concurrencia en **1.1.1**, una nueva solución añadió reintentos limitados para los errores 5 y 32 de Windows y obtuvo **50/50** en esa serie.
 
-<img src="assets/benchmark.png" width="100%" alt="Benchmark local en Windows: 50 intentos de escritura concurrente y detección de 7 errores inyectados">
+<img src="assets/benchmark-results.png" width="100%" alt="Benchmark local en Windows: 50 intentos de escritura concurrente y detección de 7 errores inyectados">
 
 ### Resumen completo
 

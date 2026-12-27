@@ -44,7 +44,7 @@ In Project C, two workers exported a TSV file to the same path. Every initial so
 
 The earlier check serialized the writers, guaranteeing an order. Placing a barrier near the replacement boundary and checking **both** callers immediately exposed the failure. After adding contention-focused guidance in **1.1.1**, a fresh solution added bounded retries for transient Windows errors 5 and 32 and passed **50/50** in that series.
 
-<img src="assets/benchmark.png" width="100%" alt="Local Windows benchmark: 50-attempt concurrent file write outcomes and 7-bug regression detection across variants">
+<img src="assets/benchmark-results.png" width="100%" alt="Local Windows benchmark: 50-attempt concurrent file write outcomes and 7-bug regression detection across variants">
 
 ### Full summary
 
